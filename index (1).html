@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>María Prestige Beauty</title>
+  <link href="https://fonts.googleapis.com/css2?family=Georgia&display=swap" rel="stylesheet"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Georgia, serif;
+      background-color: #ffffff;
+      color: #3b1a1a;
+    }
+
+    /* NAVEGACION */
+    nav {
+      background-color: #8b1a1a;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .logo {
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    nav ul li a:hover {
+      text-decoration: underline;
+    }
+
+    /* PAGINAS */
+    .pagina {
+      display: none;
+    }
+
+    .pagina.activa {
+      display: block;
+    }
+
+    /* HERO */
+    .hero {
+      background-color: #f9f0f0;
+      text-align: center;
+      padding: 60px 20px;
+      border-bottom: 2px solid #c0a080;
+    }
+
+    .hero h1 {
+      font-size: 30px;
+      color: #8b1a1a;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: #5a3a2a;
+      max-width: 550px;
+      margin: 0 auto;
+    }
+
+    /* SECCIONES GENERALES */
+    .seccion {
+      padding: 40px 30px;
+    }
+
+    .seccion h2 {
+      font-size: 22px;
+      color: #8b1a1a;
+      margin-bottom: 25px;
+      border-bottom: 1px solid #c0a080;
+      padding-bottom: 8px;
+    }
+
+    /* GRID MARCAS INICIO */
+    .grid-marcas {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      max-width: 700px;
+    }
+
+    .card-marca {
+      background-color: #fdf5f5;
+      border: 1px solid #d9b0b0;
+      border-radius: 6px;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .card-marca img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .card-marca h3 {
+      font-size: 16px;
+      color: #5a2020;
+    }
+
+    /* GRID PRODUCTOS */
+    .grid-productos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card-producto {
+      background-color: #fdf5f5;
+      border: 1px solid #d9b0b0;
+      border-radius: 6px;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .card-producto img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .card-producto h3 {
+      font-size: 15px;
+      color: #3b1a1a;
+      margin-bottom: 8px;
+    }
+
+    .card-producto .marca-tag {
+      font-size: 13px;
+      color: #8b1a1a;
+      margin-bottom: 6px;
+    }
+
+    .card-producto .precio {
+      font-size: 17px;
+      color: #5a2020;
+      font-weight: bold;
+    }
+
+    /* PAGINA MARCAS */
+    .lista-marcas {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      max-width: 750px;
+    }
+
+    .bloque-marca {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      border: 1px solid #d9b0b0;
+      border-radius: 6px;
+      padding: 20px;
+      background-color: #fdf5f5;
+    }
+
+    .bloque-marca img {
+      width: 180px;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .bloque-marca .info h3 {
+      font-size: 18px;
+      color: #8b1a1a;
+      margin-bottom: 8px;
+    }
+
+    .bloque-marca .info p {
+      font-size: 14px;
+      color: #5a3a2a;
+      line-height: 1.6;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #8b1a1a;
+      color: #ffffff;
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGACION -->
+  <nav>
+    <div class="logo">María Prestige Beauty</div>
+    <ul>
+      <li><a href="#" onclick="mostrar('inicio')">Inicio</a></li>
+      <li><a href="#" onclick="mostrar('marcas')">Marcas</a></li>
+      <li><a href="#" onclick="mostrar('productos')">Productos</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===================== PAGINA INICIO ===================== -->
+  <div class="pagina activa" id="inicio">
+
+    <div class="hero">
+      <h1>Consigue tus productos de alta gama a buen precio</h1>
+      <p>En María Prestige Beauty encontrarás las mejores marcas de maquillaje de lujo, accesibles para ti.</p>
+    </div>
+
+    <div class="seccion">
+      <h2>Nuestras marcas</h2>
+      <div class="grid-marcas">
+
+        <div class="card-marca">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXYN0jsIkcBQoArx-AF_liI0rQuz1sWF5d9Q&s" alt="Rhode">
+          <h3>Rhode</h3>
+        </div>
+
+        <div class="card-marca">
+          <img src="https://bebeautycostarica.com/cdn/shop/files/s2867588-main-zoom.webp?crop=center&height=645&v=1748658760&width=645" alt="Makeup by Mario">
+          <h3>Makeup by Mario</h3>
+        </div>
+
+        <div class="card-marca">
+          <img src="https://media.ultainc.com/i/ulta/milk-makeup_art02?w=800&fmt=auto" alt="Milk Makeup">
+          <h3>Milk Makeup</h3>
+        </div>
+
+        <div class="card-marca">
+          <img src="https://peopleenespanol.com/thmb/vKQt10uQvD9JGKseUM61nKNEHQM=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/macprincipal-b86226ad00ce44159d9d98065174da8e.jpg" alt="MAC Cosmetics">
+          <h3>MAC Cosmetics</h3>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="seccion">
+      <h2>Por que elegirnos</h2>
+      <p style="font-size: 15px; color: #5a3a2a; line-height: 1.8; max-width: 650px;">
+        En María Prestige Beauty nos dedicamos a ofrecer productos de maquillaje de las mejores marcas del mundo
+        a precios accesibles. Creemos que el lujo debe estar al alcance de todas las personas que aman el
+        cuidado personal y la belleza.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- ===================== PAGINA MARCAS ===================== -->
+  <div class="pagina" id="marcas">
+
+    <div class="hero">
+      <h1>Nuestras Marcas</h1>
+      <p>Conoce un poco mas sobre las marcas que ofrecemos en nuestra tienda.</p>
+    </div>
+
+    <div class="seccion">
+      <div class="lista-marcas">
+
+        <div class="bloque-marca">
+          <img src="https://i.pinimg.com/736x/70/1e/3a/701e3ae88fde5d9b340677ccd601bc91.jpg" alt="Rhode">
+          <div class="info">
+            <h3>Rhode</h3>
+            <p>Rhode es una marca de belleza fundada por Hailey Bieber en 2022. Se enfoca en cuidado de la piel con formulas minimalistas y efectivas. Sus productos mas conocidos son los balsamos labiales con tinte y los serums hidratantes. La marca es reconocida por su estetica limpia y accesible.</p>
+          </div>
+        </div>
+
+        <div class="bloque-marca">
+          <img src="https://i.pinimg.com/1200x/24/20/77/24207753c44f29394cfc6d5ca7580f79.jpg" alt="Makeup by Mario">
+          <div class="info">
+            <h3>Makeup by Mario</h3>
+            <p>Creada por el maquillador Mario Dedivanovic, amigo y colaborador de Kim Kardashian. Lanzada en 2021, la marca ofrece productos de alta calidad inspirados en tecnicas de maquillaje profesional. Sus paletas y productos de contouring son los mas vendidos.</p>
+          </div>
+        </div>
+
+        <div class="bloque-marca">
+          <img src="https://i.pinimg.com/1200x/cf/f1/c9/cff1c9587a41ed1a17fa6503395d70f2.jpg" alt="Milk Makeup">
+          <div class="info">
+            <h3>Milk Makeup</h3>
+            <p>Milk Makeup es una marca estadounidense fundada en 2016 en Nueva York. Es conocida por sus productos veganos y libres de crueldad animal. Sus formulas en barra y stick hacen el maquillaje rapido y practico. El KUSH mascara y los blushes en crema son productos icónicos.</p>
+          </div>
+        </div>
+
+        <div class="bloque-marca">
+          <img src="https://i.pinimg.com/1200x/08/84/5d/08845d81678d36e0c1bc6e25c9bf3766.jpg" alt="MAC Cosmetics">
+          <div class="info">
+            <h3>MAC Cosmetics</h3>
+            <p>MAC fue fundada en Toronto, Canada, en 1984. Es una de las marcas de maquillaje mas reconocidas en el mundo, usada por maquilladores profesionales y amateurs. Su lipstick Ruby Woo es un clasico global. La marca se destaca por su amplia gama de tonos para todas las pieles.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===================== PAGINA PRODUCTOS ===================== -->
+  <div class="pagina" id="productos">
+
+    <div class="hero">
+      <h1>Nuestros Productos</h1>
+      <p>Explora nuestra seleccion de productos de alta gama.</p>
+    </div>
+
+    <div class="seccion">
+      <div class="grid-productos">
+
+        <div class="card-producto">
+          <img src="https://i.pinimg.com/736x/03/69/81/0369811cdc8730c1c7ae26a82bbe9538.jpg" alt="Rhode Lip Tint">
+          <h3>limonade pop lip oil</h3>
+          <div class="marca-tag">Rhode</div>
+          <div class="precio">$28.000</div>
+        </div>
+
+        <div class="card-producto">
+          <img src="https://i.pinimg.com/736x/1f/60/38/1f60386f4cb52e7d4f6e3400f6cbd1aa.jpg" alt="Rhode Serum">
+          <h3>Barrier cherry cremmy lip oil</h3>
+          <div class="marca-tag">Rhode</div>
+          <div class="precio">$65.000</div>
+        </div>
+
+        
+
+        <div class="card-producto">
+          <img src="https://i.pinimg.com/1200x/0d/33/16/0d33169305de8aae0baaeb99f83c9f74.jpg" alt="Makeup by Mario Blush">
+          <h3>Soft Pop Blush</h3>
+          <div class="marca-tag">Makeup by Mario</div>
+          <div class="precio">$75.000</div>
+        </div>
+
+        <div class="card-producto">
+          <img src="https://i.pinimg.com/1200x/b1/b5/93/b1b593e8849ebab74ca0b3a2189e348e.jpg" alt="Milk Mascara">
+          <h3>Jelly Tint</h3>
+          <div class="marca-tag">Milk Makeup</div>
+          <div class="precio">$55.000</div>
+        </div>
+
+        <div class="card-producto">
+          <img src="https://i.pinimg.com/1200x/09/d8/df/09d8dfb28840fa7695389e7daba3067b.jpg" alt="MAC Lipstick">
+          <h3>Ruby Woo Lipstick</h3>
+          <div class="marca-tag">MAC Cosmetics</div>
+          <div class="precio">$48.000</div>
+        </div>
+
+        <div class="card-producto">
+          <img src="https://i.pinimg.com/736x/56/7f/85/567f853d2524fe8eea4e82f797d5b783.jpg" alt="Milk Blush Stick">
+          <h3>Cooling colorbomb blushes</h3>
+          <div class="marca-tag">Milk Makeup</div>
+          <div class="precio">$42.000</div>
+        </div>
+
+       
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>María Prestige Beauty - Todos los derechos reservados 2025</p>
+    <p style="margin-top:6px;">Contacto: info@mariabeauty.com</p>
+  </footer>
+
+  <script>
+    function mostrar(id) {
+      var paginas = document.querySelectorAll('.pagina');
+      for (var i = 0; i < paginas.length; i++) {
+        paginas[i].classList.remove('activa');
+      }
+      document.getElementById(id).classList.add('activa');
+    }
+  </script>
+
+</body>
+</html>
